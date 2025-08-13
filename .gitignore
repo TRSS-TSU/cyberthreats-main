@@ -1,0 +1,103 @@
+# ================= #
+# Unity Generated   #
+# ================= #
+[Ll]ibrary/
+[Tt]emp/
+[Oo]bj/
+[Bb]uild/
+[Bb]uilds/
+[Ll]ogs/
+[Mm]emoryCaptures/
+UserSettings/
+UserSettings/
+
+# ================= #
+# Binary Assets     #
+# ================= #
+# Ignore common Unity asset types to keep repo lightweight
+# Remove the "!" lines if you also want to ignore .meta files
+*.png
+*.jpg
+*.jpeg
+*.tga
+*.tif
+*.tiff
+*.bmp
+*.psd
+*.gif
+*.mp3
+*.ogg
+*.wav
+*.aiff
+*.aif
+*.mod
+*.it
+*.s3m
+*.xm
+*.mp4
+*.mov
+*.avi
+*.wmv
+*.flv
+*.fbx
+*.obj
+*.blend
+*.prefab
+*.controller
+*.anim
+*.mat
+*.shadergraph
+*.unity
+
+# Keep .meta files for script & project consistency
+!*.meta
+
+# ================= #
+# Only Keep Scripts #
+# ================= #
+# Track only scripts and meta files in Assets
+Assets/**/*.cs
+Assets/**/*.meta
+
+# Ignore everything else in Assets
+Assets/**/*
+!Assets/**/*.cs
+!Assets/**/*.meta
+
+# ========================= #
+# IDE / Editor Generated    #
+# ========================= #
+.vscode/
+.idea/
+*.csproj
+*.unityproj
+*.sln
+*.suo
+*.tmp
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+
+# ========================= #
+# Build Artifacts           #
+# ========================= #
+*.apk
+*.aab
+*.unitypackage
+
+# ========================= #
+# OS Generated Files        #
+# ========================= #
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+ehthumbs.db

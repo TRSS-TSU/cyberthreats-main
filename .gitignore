@@ -9,7 +9,6 @@
 [Ll]ogs/
 [Mm]emoryCaptures/
 UserSettings/
-UserSettings/
 
 # ================= #
 # Binary Assets     #
@@ -101,3 +100,14 @@ Assets/**/*
 .Trashes
 Thumbs.db
 ehthumbs.db
+
+# Track only code (.cs) and meta files under Assets
+# 1) Ignore everything under Assets...
+Assets/**/*
+
+# 2) ...but allow Git to traverse folders (REQUIRED for negations to work)
+!Assets/**/
+
+# 3) Keep C# scripts and their .meta files
+!Assets/**/*.cs
+!Assets/**/*.meta

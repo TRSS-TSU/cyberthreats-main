@@ -46,7 +46,7 @@ public class WAPDevice : DeviceBase, IInteractable
             {
                 MitmTimer.Value = 0f;
                 IsMitmActive.Value = false;
-                HideMITMCanvasClientRpc();
+                HideMITMCanvasClientRpc(GetRpcParamsForAttackers());
             }
         }
 
@@ -147,6 +147,12 @@ public class WAPDevice : DeviceBase, IInteractable
     public override void ApplyMitm(float duration)
     {
         if (!IsServer) return;
+
+        if (IsEncryptionActive.Value)
+        {
+            Debug.Log($"[MITM] {name} is encrypted; MITM blocked.");
+            return;
+        }
 
         IsMitmActive.Value = true;
         MitmTimer.Value = duration;
@@ -299,12 +305,12 @@ public class WAPDevice : DeviceBase, IInteractable
         {
             IsMitmActive.Value = false;
             MitmTimer.Value = 0f;
-            HideMITMCanvasClientRpc();
+            HideMITMCanvasClientRpc(GetRpcParamsForAttackers());
             Debug.Log($"🛡️ [Encryption] Cancelled active MITM on {name}.");
         }
 
         IsEncryptionActive.Value = true;
-        EncryptionTimer.Value = duration;
+        EncryptionTimer.Value = Mathf.Min(duration, 60f);
         ShowEncryptionCanvasClientRpc(); // broadcast; local guards handle visibility
     }
 
@@ -381,7 +387,7 @@ public class WAPDevice : DeviceBase, IInteractable
     public override float IncreaseEncryptionTimer(float newDuration)
     {
         if (!IsServer) return 0f;
-        EncryptionTimer.Value = newDuration;
+        EncryptionTimer.Value = Mathf.Min(newDuration, 60f);
         return EncryptionTimer.Value;
     }
 

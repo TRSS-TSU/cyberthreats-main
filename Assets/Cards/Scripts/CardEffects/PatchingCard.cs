@@ -12,7 +12,11 @@ public class PatchingCard : CardBase
         {
             // Compute which options are available (e.g., canHeal, canExtendTimer, canBoostDefense)
             bool canHeal = targetDevice.CurrentHealth.Value < targetDevice.MaxHealth;
-            bool canExtendTimer = targetDevice.IsFirewallActive.Value || targetDevice.IsLogicBombActive.Value || targetDevice.IsBotDetectionActive.Value;
+            bool canExtendTimer =
+              targetDevice.IsFirewallActive.Value ||
+              targetDevice.IsLogicBombActive.Value ||
+              targetDevice.IsBotDetectionActive.Value ||
+              targetDevice.IsEncryptionActiveVar();
             bool canBoostDefense = targetDevice.AntimalwareCharges.Value < 3;
 
             // Show the patching options UI on the client

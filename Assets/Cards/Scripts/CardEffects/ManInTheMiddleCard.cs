@@ -7,6 +7,13 @@ public class ManInTheMiddleCard : CardBase
     public override void ApplyEffect(DeviceBase targetDevice, GameObject sourcePlayer, CardInstance cardInstance)
     {
         if (targetDevice == null || targetDevice is not WAPDevice) return;
+
+        if (targetDevice.IsEncryptionActiveVar())
+        {
+            Debug.Log($"[MITM] Attack on {targetDevice.name} blocked by active encryption.");
+            return;
+        }
+
         targetDevice.ApplyMitm(duration);
     }
 }
